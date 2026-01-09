@@ -1,0 +1,58 @@
+### Splunk AI Agent - API Test Requests
+### Use IntelliJ's built-in HTTP client to run these requests
+### Click the green arrow next to each request to execute
+
+### 1. Get Agent Status
+GET http://localhost:8080/agent/status
+
+### 2. Start Agent
+POST http://localhost:8080/agent/start
+
+### 3. Stop Agent
+POST http://localhost:8080/agent/stop
+
+### 4. Inject Error Log (Single)
+POST http://localhost:8080/logs/inject
+Content-Type: application/json
+
+{
+  "level": "ERROR",
+  "service": "api",
+  "message": "Database connection failed",
+  "stack": [
+    "com.example.Db.connect(Db.java:42)",
+    "com.example.Service.init(Service.java:10)",
+    "com.example.App.main(App.java:5)"
+  ]
+}
+
+### 5. Inject Multiple Error Logs (for threshold testing)
+### Run this request multiple times (12+ times) to trigger incident creation
+POST http://localhost:8080/logs/inject
+Content-Type: application/json
+
+{
+  "level": "ERROR",
+  "service": "api",
+  "message": "Database connection timeout",
+  "stack": [
+    "com.example.Db.connect(Db.java:42)",
+    "com.example.Service.init(Service.java:10)",
+    "com.example.App.main(App.java:5)"
+  ]
+}
+
+### 6. Inject INFO Log
+POST http://localhost:8080/logs/inject
+Content-Type: application/json
+
+{
+  "level": "INFO",
+  "service": "api",
+  "message": "Request processed successfully"
+}
+
+### 7. Get All Incidents
+GET http://localhost:8080/incidents
+
+

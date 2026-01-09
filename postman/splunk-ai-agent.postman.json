@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Splunk AI Agent",
+    "description": "API collection for Splunk AI Agent service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Agent",
+      "item": [
+        {
+          "name": "Get Agent Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/agent/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["agent", "status"]
+            }
+          }
+        },
+        {
+          "name": "Start Agent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/agent/start",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["agent", "start"]
+            }
+          }
+        },
+        {
+          "name": "Stop Agent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/agent/stop",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["agent", "stop"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logs",
+      "item": [
+        {
+          "name": "Inject Log",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level\": \"ERROR\",\n  \"service\": \"api\",\n  \"message\": \"Database connection failed\",\n  \"stack\": [\n    \"com.example.Db.connect(Db.java:42)\",\n    \"com.example.Service.init(Service.java:10)\",\n    \"com.example.App.main(App.java:5)\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/logs/inject",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["logs", "inject"]
+            }
+          }
+        },
+        {
+          "name": "Inject Multiple Error Logs (for threshold test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level\": \"ERROR\",\n  \"service\": \"api\",\n  \"message\": \"Database connection timeout\",\n  \"stack\": [\n    \"com.example.Db.connect(Db.java:42)\",\n    \"com.example.Service.init(Service.java:10)\",\n    \"com.example.App.main(App.java:5)\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/logs/inject",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["logs", "inject"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incidents",
+      "item": [
+        {
+          "name": "Get All Incidents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/incidents",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["incidents"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

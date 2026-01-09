@@ -1,0 +1,23 @@
+agent:
+  enabled: true
+  poll-interval: 10s
+  lookback-minutes: 2
+  window-minutes: 5
+  error-spike-threshold: 12
+  min-alert-interval-minutes: 5
+
+llm:
+  provider: ollama
+  ollama:
+    host: ${OLLAMA_HOST:http://localhost:11434}
+    model: ${OLLAMA_MODEL:llama3.1}
+
+spring:
+  main:
+    web-application-type: reactive
+
+logging:
+  level:
+    com.example.agent: INFO
+    dev.langchain4j: DEBUG
+

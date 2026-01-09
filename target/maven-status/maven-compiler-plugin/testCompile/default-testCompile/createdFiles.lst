@@ -1,0 +1,4 @@
+com\example\agent\util\RollingWindowCounterTest.class
+com\example\agent\tools\LogToolsTest.class
+com\example\agent\scheduler\AgentSchedulerTest.class
+com\example\agent\util\SignatureUtilTest.class
