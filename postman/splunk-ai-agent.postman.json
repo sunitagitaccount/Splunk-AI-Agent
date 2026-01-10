@@ -67,7 +67,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"level\": \"ERROR\",\n  \"service\": \"api\",\n  \"message\": \"Database connection failed\",\n  \"stack\": [\n    \"com.example.Db.connect(Db.java:42)\",\n    \"com.example.Service.init(Service.java:10)\",\n    \"com.example.App.main(App.java:5)\"\n  ]\n}"
+              "raw": "{\n  \"level\": \"ERROR\",\n  \"service\": \"api\",\n  \"message\": \"java.lang.OutOfMemoryError: Java heap space\",\n  \"stack\": [\n    \"java.util.ArrayList.grow(ArrayList.java:267)\",\n    \"java.util.ArrayList.add(ArrayList.java:459)\",\n    \"com.example.service.DataProcessor.processBatch(DataProcessor.java:128)\",\n    \"com.example.controller.ApiController.handleRequest(ApiController.java:45)\"\n  ]\n}"
             },
             "url": {
               "raw": "http://localhost:8080/logs/inject",
@@ -90,7 +90,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"level\": \"ERROR\",\n  \"service\": \"api\",\n  \"message\": \"Database connection timeout\",\n  \"stack\": [\n    \"com.example.Db.connect(Db.java:42)\",\n    \"com.example.Service.init(Service.java:10)\",\n    \"com.example.App.main(App.java:5)\"\n  ]\n}"
+              "raw": "{\n  \"level\": \"ERROR\",\n  \"service\": \"api\",\n  \"message\": \"java.lang.OutOfMemoryError: Java heap space\",\n  \"stack\": [\n    \"java.util.ArrayList.grow(ArrayList.java:267)\",\n    \"java.util.ArrayList.add(ArrayList.java:459)\",\n    \"com.example.service.DataProcessor.processBatch(DataProcessor.java:128)\",\n    \"com.example.controller.ApiController.handleRequest(ApiController.java:45)\"\n  ]\n}"
             },
             "url": {
               "raw": "http://localhost:8080/logs/inject",

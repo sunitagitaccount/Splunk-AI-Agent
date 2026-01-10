@@ -3,7 +3,7 @@ agent:
   poll-interval: 10s
   lookback-minutes: 2
   window-minutes: 5
-  error-spike-threshold: 12
+  error-spike-threshold: 3
   min-alert-interval-minutes: 5
 
 llm:
@@ -11,6 +11,8 @@ llm:
   ollama:
     host: ${OLLAMA_HOST:http://localhost:11434}
     model: ${OLLAMA_MODEL:llama3.1}
+    timeout-seconds: ${OLLAMA_TIMEOUT_SECONDS:300}
+
 
 spring:
   main:
@@ -19,5 +21,7 @@ spring:
 logging:
   level:
     com.example.agent: INFO
+    com.example.agent.scheduler: INFO
+    com.example.agent.controller: INFO
     dev.langchain4j: DEBUG
 

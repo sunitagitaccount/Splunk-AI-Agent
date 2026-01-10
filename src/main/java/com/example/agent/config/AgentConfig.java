@@ -13,6 +13,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
+
 @Configuration
 @RequiredArgsConstructor
 public class AgentConfig {
@@ -22,12 +24,16 @@ public class AgentConfig {
     @Value("${llm.ollama.model}")
     private String ollamaModel;
 
+    @Value("${llm.ollama.timeout-seconds:300}")
+    private int timeoutSeconds;
+
     @Bean
     public ChatLanguageModel chatLanguageModel() {
         return OllamaChatModel.builder()
             .baseUrl(ollamaHost)
             .modelName(ollamaModel)
             .temperature(0.3)
+            .timeout(Duration.ofSeconds(timeoutSeconds))
             .build();
     }
 

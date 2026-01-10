@@ -51,7 +51,7 @@ class AgentSchedulerTest {
         logTools = new LogTools(logStore, clusterStore);
         incidentTools = new IncidentTools(incidentStore);
 
-        scheduler = new AgentScheduler(properties, sreAgent, clusterStore, logTools, incidentTools);
+        scheduler = new AgentScheduler(properties, sreAgent, clusterStore, logTools, incidentTools, logStore);
     }
 
     @Test

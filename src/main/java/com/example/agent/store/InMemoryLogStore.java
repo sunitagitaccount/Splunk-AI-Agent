@@ -1,6 +1,7 @@
 package com.example.agent.store;
 
 import com.example.agent.model.LogRecord;
+import com.example.agent.util.SignatureUtil;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -28,6 +29,15 @@ public class InMemoryLogStore {
                 (log.getMessage() != null && log.getMessage().contains(text)) ||
                 (log.getStack() != null && log.getStack().stream().anyMatch(s -> s.contains(text))))
             .collect(Collectors.toList());
+    }
+
+    public LogRecord findBySignature(String signature, int lookbackMinutes) {
+        Instant cutoff = Instant.now().minusSeconds(lookbackMinutes * 60L);
+        return logs.stream()
+            .filter(log -> log.getTimestamp().isAfter(cutoff))
+            .filter(log -> signature.equals(SignatureUtil.computeSignature(log)))
+            .findFirst()
+            .orElse(null);
     }
 
     public List<LogRecord> getAll() {

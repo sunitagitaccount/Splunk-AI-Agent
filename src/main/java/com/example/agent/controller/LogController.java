@@ -32,6 +32,14 @@ public class LogController {
 
         logStore.add(record);
         clusterStore.addLog(record);
+        
+        // Log injection for debugging
+        org.slf4j.LoggerFactory.getLogger(LogController.class).info(
+            "Log injected - level: {}, service: {}, message: {}", 
+            record.getLevel(), record.getService(), 
+            record.getMessage() != null && record.getMessage().length() > 50 
+                ? record.getMessage().substring(0, 50) + "..." 
+                : record.getMessage());
 
         return Mono.just(ResponseEntity.ok(Map.of("status", "injected", "timestamp", record.getTimestamp().toString())));
     }

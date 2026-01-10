@@ -120,11 +120,12 @@ curl -X POST http://localhost:8080/logs/inject \
   -d '{
     "level": "ERROR",
     "service": "api",
-    "message": "Database connection failed",
+    "message": "java.lang.OutOfMemoryError: Java heap space",
     "stack": [
-      "com.example.Db.connect(Db.java:42)",
-      "com.example.Service.init(Service.java:10)",
-      "com.example.App.main(App.java:5)"
+      "java.util.ArrayList.grow(ArrayList.java:267)",
+      "java.util.ArrayList.add(ArrayList.java:459)",
+      "com.example.service.DataProcessor.processBatch(DataProcessor.java:128)",
+      "com.example.controller.ApiController.handleRequest(ApiController.java:45)"
     ]
   }'
 ```
